@@ -54,6 +54,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt pytest httpx requests "psycopg[binary]"
+          python -c "from app.database import engine, Base; import app.models; Base.metadata.create_all(bind=engine)"
           pytest --ignore=tests/e2e || [ $? -eq 5 ]
 
       - name: Build Docker image

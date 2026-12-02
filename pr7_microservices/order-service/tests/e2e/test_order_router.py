@@ -28,7 +28,6 @@ def test_create_order_success(created_game):
     r = requests.post(f"{ORDER_URL}/orders", json=data)
     assert r.status_code == 200
     body = r.json()
-    # Вложенный вызов: total взят из CatalogService
     assert body["total"] == created_game["base_price"]
     assert body["status"] == "CREATED"
 
@@ -36,7 +35,7 @@ def test_create_order_success(created_game):
 def test_create_order_game_not_found():
     data = {
         "client_id": "client-e2e-1",
-        "game_id": str(uuid.uuid4()),  # несуществующая игра
+        "game_id": str(uuid.uuid4()),
         "delivery_address": "г. Москва"
     }
     r = requests.post(f"{ORDER_URL}/orders", json=data)

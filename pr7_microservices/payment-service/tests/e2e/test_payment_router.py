@@ -26,7 +26,6 @@ def test_create_payment_success(created_client):
     r = requests.post(f"{PAYMENT_URL}/payments", json=data)
     assert r.status_code == 200
     body = r.json()
-    # Вложенный вызов: PaymentService проверил клиента в ClientService
     assert body["status"] == "PENDING"
     assert body["amount"] == 3990
 
@@ -34,7 +33,7 @@ def test_create_payment_success(created_client):
 def test_create_payment_client_not_found():
     data = {
         "order_id": str(uuid.uuid4()),
-        "client_id": str(uuid.uuid4()),  # несуществующий клиент
+        "client_id": str(uuid.uuid4()),
         "amount": 3990
     }
     r = requests.post(f"{PAYMENT_URL}/payments", json=data)
